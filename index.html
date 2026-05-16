@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task UI</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 900px;
+    }
+
+    .heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .heading h1 {
+      color: #222;
+      font-size: 40px;
+    }
+
+    .task-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .task-card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      transition: 0.3s;
+    }
+
+    .task-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .task-card h2 {
+      margin-bottom: 10px;
+      color: #111;
+    }
+
+    .task-card p {
+      color: #666;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .task-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .task-btn:hover {
+      background: #1d4ed8;
+    }
+  </style>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="heading">
+      <h1>My Tasks</h1>
+    </div>
+
+    <div class="task-wrapper">
+
+      <div class="task-card">
+        <h2>Task 1</h2>
+        <p>Average and Sum</p>
+        <button class="task-btn" onclick="Task1()">
+          Open Task
+        </button>
+      </div>
+
+      <div class="task-card">
+        <h2>Task 2</h2>
+        <p>Discount Condition</p>
+        <button class="task-btn" onclick="Task2()">
+          Open Task
+        </button>
+      </div>
+
+      <div class="task-card">
+        <h2>Task 3</h2>
+        <p>Form Validation</p>
+        <button class="task-btn" onclick="Task3()">
+          Open Task
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+
+    function Task1() {
+
+      var arr = [1, 2, 3, 4]
+      var sum = 0
+
+      for (let index = 0; index < arr.length; index++) {
+        sum += arr[index]
+      }
+
+      var average = sum / arr.length
+
+      alert("The sum of array is: " + sum)
+      alert("The average of array is: " + average)
+    }
+
+
+    function Task2() {
+
+      var input = +prompt("Enter the value")
+
+      if (isNaN(input)) {
+
+        alert("Please enter a valid number")
+
+      } else if (input > 5000) {
+
+        var discount = input * 0.20
+        var finalAmount = input - discount
+
+        alert("Entered amount: " + input)
+        alert("20% Discount: " + discount)
+        alert("Final amount: " + finalAmount)
+
+      } else if (input > 2000) {
+
+        var discount = input * 0.10
+        var finalAmount = input - discount
+
+        alert("Entered amount: " + input)
+        alert("10% Discount: " + discount)
+        alert("Final amount: " + finalAmount)
+
+      } else {
+
+        alert("Entered amount: " + input)
+      }
+    }
+
+
+    function Task3() {
+
+      var userName = prompt("Enter user name")
+      var userPassword = prompt("Enter password")
+
+      var UserData = {
+        name: "hamza",
+        password: "12345"
+      }
+
+      var { name, password } = UserData
+
+      if(userName === ""|| userPassword === ""){
+
+        alert("Invalid Credentials.")
+
+      }
+      else if (name === userName && password === userPassword) {
+
+        alert("Login successfully")
+
+      } else {
+
+        alert("Invalid Credentials.")
+      }
+    }
+
+  </script>
+
+</body>
+
+</html>
